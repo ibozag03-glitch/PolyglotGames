@@ -11,25 +11,33 @@ int main(void)
     int attempt = 6;
 
     while (answer != 'n' && attempt != 0) {
-        printf("\nattempt left %i\n", attempt);
+        printf("\n%i attempt left.\n", attempt);
 
-        printf("\nChoose a number beteewn 1 and 100: ");
+        printf("\nChoose a number between 1 and 100: ");
         scanf("%i", &guess);
 
-        printf("You choosed %i\n", guess);
-        printf("The secret number was: %i\n", secret);
         attempt--;
 
+        if (guess < secret) {
+            printf("Your number is too low. Try again.\n");
+        }
+
+        if (guess > secret) {
+            printf("Your number is too High. Try again.\n");
+        }
+
         if (guess == secret) {
-            printf("attempt left %i\n", attempt);
-            printf("\nGood Job You Found it !\n");
+            printf("%i attempt left\n", attempt);
+            printf("\nCorrect! You found the secret number!\n");
             break;
         }
 
         if (attempt == 0) {
+            printf("You have no attempts left.");
             printf("\nDo you want to restart ? (y/n): ");
             scanf(" %c", &answer);
             if (answer == 'y' || answer == 'Y') {
+                printf("\nYour attempts have been restored.\n");
                 attempt = 6;
                 continue;
             }
