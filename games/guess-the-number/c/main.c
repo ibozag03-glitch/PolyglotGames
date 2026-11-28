@@ -13,8 +13,14 @@ int main(void)
     while (answer != 'n' && attempt != 0) {
         printf("\n%i attempt left.\n", attempt);
 
-        printf("\nChoose a number between 1 and 100: ");
-        scanf("%i", &guess);
+        do {
+            printf("\nChoose a number between 1 and 100: ");
+            scanf("%i", &guess);
+            if (guess < 1 || guess > 100) {
+                printf("\nInvalid input. Please enter a number between 1 and 100.\n");
+                attempt = 6;
+            }
+        } while (guess < 1 || guess > 100);
 
         attempt--;
 
@@ -29,15 +35,21 @@ int main(void)
         if (guess == secret) {
             printf("%i attempt left\n", attempt);
             printf("\nCorrect! You found the secret number!\n");
-            break;
-        }
-
-        if (attempt == 0) {
-            printf("You have no attempts left.");
             printf("\nDo you want to restart ? (y/n): ");
             scanf(" %c", &answer);
             if (answer == 'y' || answer == 'Y') {
-                printf("\nYour attempts have been restored.\n");
+                printf("\n\nYour attempts have been restored.\n");
+                attempt = 6;
+                continue;
+            }
+        }
+
+        if (attempt == 0) {
+            printf("\nYou have no attempts left.");
+            printf("\nDo you want to restart ? (y/n): ");
+            scanf(" %c", &answer);
+            if (answer == 'y' || answer == 'Y') {
+                printf("\nGreat ! Your attempts have been restored.\n");
                 attempt = 6;
                 continue;
             }
