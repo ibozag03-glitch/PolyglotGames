@@ -9,13 +9,18 @@ int main(void)
     int guess;
     char answer;
     int attempt = 6;
+    char invalid;
 
     while (answer != 'n' && attempt != 0) {
         printf("\n%i attempt left.\n", attempt);
 
         do {
             printf("\nChoose a number between 1 and 100: ");
-            scanf("%i", &guess);
+            if (scanf("%i", &guess) != 1){
+                printf("\nInvalid input. Please enter a whole number.\n");
+                while ((invalid = getchar()) != '\n' && invalid != EOF){}
+                continue;
+            }
             if (guess < 1 || guess > 100) {
                 printf("\nInvalid input. Please enter a number between 1 and 100.\n");
                 attempt = 6;
